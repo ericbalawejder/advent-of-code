@@ -75,3 +75,13 @@ part one and check if the guard ever enters an infinite loop. Count the number o
 a `Traversal(Coordinate coordinate, Direction direction)` type. If we ever enter the same `Coordinate` at the same
 `Direction`, we have crossed our tracks and created a loop. Count the loop occurrence and halt. The naive brute force
 approach currently runs in 15-16 minutes.
+
+#### [Day 7](https://github.com/ericbalawejder/advent-of-code/tree/main/src/main/java/aoc/year2024/day7)
+
+Determine which calibration equations can produce the target test value by placing operators between numbers and 
+evaluating strictly from left to right.
+
+For part one, generate all `2^(n-1)` combinations of addition (`+`) and multiplication (`*`) using bitmask manipulation. 
+For part two, introduce concatenation (`||`) and evaluate all `3^(n-1)` combinations using base-3 (ternary) digit 
+extraction. Concatenation is optimized numerically (`a * factor + b`) to avoid string allocation overhead, and 
+combinations are pruned early whenever the intermediate result exceeds the target value. Sum the valid test values.

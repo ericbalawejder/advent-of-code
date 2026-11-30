@@ -94,4 +94,7 @@ gradle-app.setting
 ### Gradle Patch ###
 **/build/
 
+### Junie files
+.junie
+
 # End of https://www.toptal.com/developers/gitignore/api/java,gradle,intellij

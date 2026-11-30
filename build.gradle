@@ -1,22 +1,28 @@
 plugins {
     id 'java'
+    id 'application'
+}
+
+application {
+    mainClass = providers.gradleProperty('mainClass')
 }
 
 java {
-    setSourceCompatibility(JavaVersion.VERSION_21)
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
-group {
-    setGroup('com.aoc')
-    setVersion('1.0-SNAPSHOT')
-}
+group = 'com.aoc'
+version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testImplementation platform('org.junit:junit-bom:6.0.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     // https://jgrapht.org/
@@ -28,15 +34,20 @@ dependencies {
     implementation 'com.github.dpaukov:combinatoricslib3:3.4.0'
 }
 
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:all']
+}
+
 test {
     useJUnitPlatform()
     testLogging {
-        exceptionFormat = 'short'
+        exceptionFormat = 'full'
         showStandardStreams = true
-        events = ["passed", "failed", "skipped"]
+        events = ['passed', 'failed', 'skipped']
     }
 }
 
 wrapper {
-    setGradleVersion("8.11.1")
+    distributionType = Wrapper.DistributionType.BIN
 }
